@@ -43,6 +43,9 @@ export const metadata: Metadata = {
       "Custom embroidery design, digitizing and manufacturing for businesses in Pakistan and worldwide. Trial orders to bulk production, samples first.",
   },
   twitter: { card: "summary_large_image" },
+  verification: {
+    google: "google9484ffe86eb7dbc9.html",
+  },
 };
 
 export default function RootLayout({
