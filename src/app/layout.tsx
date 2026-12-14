@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SITE_URL, SITE_NAME } from "@/lib/seo";
+import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
 import { Playfair_Display, Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -23,10 +25,24 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+
 export const metadata: Metadata = {
-  title: "MS Crown Stitch | Custom Embroidery & Digitizing",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "MS Crown Stitch | Custom Embroidery Design & Manufacturing",
+    template: `%s | ${SITE_NAME}`,
+  },
   description:
-    "Premium embroidered labels and custom digitizing for brands that demand quality.",
+    " Custom embroidery design, digitizing and manufacturing for businesses in Pakistan and worldwide. Trial orders to bulk production, samples first.",
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: "/",
+    title: "MS Crown Stitch | Custom Embroidery Design & Manufacturing",
+    description:
+      "Custom embroidery design, digitizing and manufacturing for businesses in Pakistan and worldwide. Trial orders to bulk production, samples first.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -38,6 +54,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${cinzel.variable} ${inter.variable}`}
     >
       <body className="min-h-screen flex flex-col">
+        <OrganizationJsonLd />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
