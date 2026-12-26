@@ -38,7 +38,7 @@ export default function PortfolioPreview() {
                     Selected Work
                 </h2>
                 <Link
-                    href="/our designs"
+                    href="/our-designs"
                     onMouseEnter={() => setHoveredLink("portfolio")}
                     onMouseLeave={() => setHoveredLink(null)}
                     style={{
